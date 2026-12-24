@@ -1,0 +1,66 @@
+
+<%- include('../partials/header') %>
+<section class="auth-layout">
+  <div class="auth-aside">
+    <p class="eyebrow">STUDENT PORTAL</p>
+    <h1>Welcome back.</h1>
+    <p>Sign in to browse courses, manage your registration, and review your semester credits.</p>
+  </div>
+
+  <div class="panel auth-panel">
+    <p class="eyebrow">ACCOUNT ACCESS</p>
+    <h2>Student sign in</h2>
+
+    <% if (registered) { %>
+      <div class="notice notice-success">Account created. You can now sign in.</div>
+    <% } %>
+
+    <% if (error) { %>
+      <div class="notice notice-error" role="alert"><%= error %></div>
+    <% } %>
+
+    <form action="/student/login" method="post" class="form-stack">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <label>Email address
+        <input type="email" name="email" value="<%= email %>" autocomplete="email" required>
+      </label>
+
+      <label>Password
+        <div class="password-field">
+          <input
+            type="password"
+            name="password"
+            autocomplete="current-password"
+            data-password-input
+            required
+          >
+          <button
+            type="button"
+            class="password-toggle"
+            data-password-toggle
+            aria-label="Show password"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none"
+              stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </label>
+
+      <button class="button button-primary button-full" type="submit">
+        Sign in
+      </button>
+    </form>
+
+    <p class="form-footnote">
+      New to the portal? <a href="/student/register">Create an account</a>
+    </p>
+  </div>
+</section>
+<%- include('../partials/footer') %>

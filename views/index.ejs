@@ -1,0 +1,34 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">STUDENT COURSE REGISTRATION</p>
+    <h1>Your academic journey,<br><span>all in one place.</span></h1>
+    <p class="intro">A simple, secure way to explore courses and manage your semester registration.</p>
+    <div class="hero-note"><span class="status-dot" aria-hidden="true"></span><span><strong><%= courseCount %> courses</strong> are currently in the catalogue</span></div>
+    <div class="hero-actions">
+      <a class="button button-gold" href="/student/register">Create student account</a>
+      <a class="button button-outline" href="/student/login">Student sign in</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="art-card art-card-main">
+      <span class="art-label">YOUR SEMESTER</span><span class="art-value">Starts here.</span>
+      <span class="art-line"></span><span class="art-line art-line-short"></span>
+    </div>
+    <div class="art-seal">U</div><span class="art-spark art-spark-one"></span><span class="art-spark art-spark-two"></span>
+  </div>
+</section>
+<section class="welcome">
+  <div>
+    <p class="eyebrow">WELCOME</p>
+    <h2>Registration made clearer.</h2>
+    <p class="welcome-copy">This portal brings course selection, credit tracking, and registration records together in one convenient place.</p>
+    <p class="text-small">Administrator? <a href="/admin/login">Sign in to the admin portal</a></p>
+  </div>
+  <div class="feature-list" aria-label="Portal features">
+    <article class="feature"><span class="feature-number">01</span><div><h3>Explore courses</h3><p>Browse the catalogue by level and department.</p></div></article>
+    <article class="feature"><span class="feature-number">02</span><div><h3>Track your credits</h3><p>Keep an eye on your selected credit units.</p></div></article>
+    <article class="feature"><span class="feature-number">03</span><div><h3>Keep a clear record</h3><p>Review and print your registration summary.</p></div></article>
+  </div>
+</section>
+<%- include('partials/footer') %>

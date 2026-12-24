@@ -1,0 +1,41 @@
+
+<%- include('../partials/header') %>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">ACCOUNT DETAILS</p>
+    <h1>My profile</h1>
+    <p>Your student details used for course registration.</p>
+  </div>
+</section>
+
+<section class="panel profile-panel">
+  <div class="profile-grid">
+    <div>
+      <span>Full name</span>
+      <strong><%= student.full_name %></strong>
+    </div>
+
+    <div>
+      <span>Email address</span>
+      <strong><%= student.email %></strong>
+    </div>
+
+    <div>
+      <span>Matriculation number</span>
+      <strong><%= student.matric_number %></strong>
+    </div>
+
+    <div>
+      <span>Department</span>
+      <strong><%= student.department %></strong>
+    </div>
+
+    <div>
+      <span>Academic level</span>
+      <strong><%= student.academic_level %> level</strong>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

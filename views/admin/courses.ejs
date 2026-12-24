@@ -1,0 +1,190 @@
+
+<%- include('../partials/header') %>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">CATALOGUE ADMINISTRATION</p>
+    <h1>Course management</h1>
+    <p>Add, update, and remove courses available to students.</p>
+  </div>
+</section>
+
+<% if (error) { %>
+  <div class="notice notice-error" role="alert"><%= error %></div>
+<% } %>
+
+<section class="panel section-panel">
+  <div class="section-title">
+    <div>
+      <p class="eyebrow">NEW COURSE</p>
+      <h2>Add to catalogue</h2>
+    </div>
+  </div>
+
+  <form action="/admin/courses" method="post" class="form-grid course-create-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <label>Course code
+      <input name="course_code" maxlength="12" placeholder="CSC301" required>
+    </label>
+
+    <label>Course title
+      <input name="title" maxlength="150" placeholder="Course title" required>
+    </label>
+
+    <label>Credit units
+      <input type="number" name="credit_units" min="1" max="30" required>
+    </label>
+
+    <label>Department
+      <select name="department_id" required>
+        <option value="">Select department</option>
+        <% departments.forEach((department) => { %>
+          <option value="<%= department.department_id %>">
+            <%= department.department_name %>
+          </option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label>Academic level
+      <select name="academic_level" required>
+        <option value="">Select</option>
+        <% [100, 200, 300, 400, 500, 600].forEach((level) => { %>
+          <option value="<%= level %>"><%= level %></option>
+        <% }) %>
+      </select>
+    </label>
+
+    <label>Semester
+      <select name="semester" required>
+        <option value="">Select</option>
+        <option>First</option>
+        <option>Second</option>
+      </select>
+    </label>
+
+    <div class="form-submit">
+      <button class="button button-primary" type="submit">Add course</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel section-panel">
+  <div class="section-title">
+    <div>
+      <p class="eyebrow">COURSE CATALOGUE</p>
+      <h2><%= courses.length %> courses</h2>
+    </div>
+  </div>
+
+  <% if (courses.length) { %>
+    <div class="table-wrap">
+      <table class="management-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Title</th>
+            <th>Units</th>
+            <th>Department</th>
+            <th>Level</th>
+            <th>Semester</th>
+            <th>Students</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% courses.forEach((course) => {
+            const formId = `edit-course-${course.id}`;
+          %>
+            <tr>
+              <td>
+                <input form="<%= formId %>" name="course_code"
+                  value="<%= course.course_code %>" maxlength="12"
+                  required aria-label="Course code">
+              </td>
+
+              <td>
+                <input form="<%= formId %>" name="title"
+                  value="<%= course.title %>" maxlength="150"
+                  required aria-label="Course title">
+              </td>
+
+              <td>
+                <input form="<%= formId %>" name="credit_units"
+                  type="number" min="1" max="30"
+                  value="<%= course.credit_units %>"
+                  required aria-label="Credit units">
+              </td>
+
+              <td>
+                <select form="<%= formId %>" name="department_id"
+                  required aria-label="Department">
+                  <% departments.forEach((department) => { %>
+                    <option
+                      value="<%= department.department_id %>"
+                      <%= Number(course.department_id) === Number(department.department_id) ? 'selected' : '' %>>
+                      <%= department.department_name %>
+                    </option>
+                  <% }) %>
+                </select>
+              </td>
+
+              <td>
+                <select form="<%= formId %>" name="academic_level"
+                  required aria-label="Academic level">
+                  <% [100, 200, 300, 400, 500, 600].forEach((level) => { %>
+                    <option value="<%= level %>"
+                      <%= Number(course.academic_level) === level ? 'selected' : '' %>>
+                      <%= level %>
+                    </option>
+                  <% }) %>
+                </select>
+              </td>
+
+              <td>
+                <select form="<%= formId %>" name="semester"
+                  required aria-label="Semester">
+                  <% ['First', 'Second'].forEach((semester) => { %>
+                    <option value="<%= semester %>"
+                      <%= course.semester === semester ? 'selected' : '' %>>
+                      <%= semester %>
+                    </option>
+                  <% }) %>
+                </select>
+              </td>
+
+              <td><%= course.registration_count %></td>
+
+              <td class="action-cell">
+                <form id="<%= formId %>"
+                  action="/admin/courses/<%= course.id %>/edit"
+                  method="post">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                </form>
+
+                <button class="button button-secondary button-small"
+                  form="<%= formId %>" type="submit">Save</button>
+
+                <form action="/admin/courses/<%= course.id %>/delete"
+                  method="post"
+                  data-confirm="Delete <%= course.course_code %> and its associated registrations?">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button class="button button-danger button-small"
+                    type="submit">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <p>No courses in the catalogue yet.</p>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

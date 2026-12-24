@@ -1,0 +1,58 @@
+
+<%- include('../partials/header') %>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">ENROLMENT ACTIVITY</p>
+    <h1>Registration records</h1>
+    <p>Course registration records for all student accounts.</p>
+  </div>
+</section>
+
+<section class="panel section-panel">
+  <% if (registrations.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Matric number</th>
+            <th>Course</th>
+            <th>Credit units</th>
+            <th>Registration date</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% registrations.forEach((registration) => { %>
+            <tr>
+              <td>
+                <strong><%= registration.full_name %></strong>
+                <br>
+                <span class="muted-cell"><%= registration.email %></span>
+              </td>
+
+              <td><%= registration.matric_number %></td>
+
+              <td>
+                <span class="table-code"><%= registration.course_code %></span>
+                <%= registration.title %>
+              </td>
+
+              <td><%= registration.credit_units %></td>
+
+              <td><%= registration.registered_at %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <h2>No registration records</h2>
+      <p>Student course selections will be listed here.</p>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

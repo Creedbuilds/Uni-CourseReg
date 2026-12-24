@@ -1,0 +1,73 @@
+
+<%- include('../partials/header') %>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">STUDENT ACCOUNTS</p>
+    <h1>Student management</h1>
+    <p>View student profiles and their current registration totals.</p>
+  </div>
+</section>
+
+<section class="panel section-panel">
+  <% if (students.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Matric number</th>
+            <th>Department</th>
+            <th>Level</th>
+            <th>Courses</th>
+            <th>Credits</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% students.forEach((student) => { %>
+            <tr>
+              <td>
+                <strong><%= student.full_name %></strong>
+                <br>
+                <span class="muted-cell"><%= student.email %></span>
+              </td>
+
+              <td><%= student.matric_number %></td>
+
+              <td><%= student.department %></td>
+
+              <td><%= student.academic_level %></td>
+
+              <td><%= student.course_count %></td>
+
+              <td><%= student.total_credits %></td>
+
+              <td>
+                <form
+                  action="/admin/students/<%= student.id %>/delete"
+                  method="post"
+                  data-confirm="Delete <%= student.full_name %>'s account and registration records?"
+                >
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+                  <button class="button button-danger button-small" type="submit">
+                    Delete account
+                  </button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <h2>No student accounts yet</h2>
+      <p>New student accounts will appear here after signup.</p>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

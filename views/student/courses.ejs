@@ -1,0 +1,67 @@
+
+<%- include('../partials/header') %>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">COURSE CATALOGUE</p>
+    <h1>Available courses</h1>
+    <p>Browse courses available for your academic level.</p>
+  </div>
+</section>
+
+<section class="panel section-panel">
+  <% if (courses.length) { %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Course code</th>
+            <th>Course title</th>
+            <th>Department</th>
+            <th>Credits</th>
+            <th>Semester</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% courses.forEach((course) => { %>
+            <tr>
+              <td><strong><%= course.course_code %></strong></td>
+              <td><%= course.title %></td>
+              <td><%= course.department %></td>
+              <td><%= course.credit_units %></td>
+              <td><%= course.semester %></td>
+              <td>
+                <% if (course.is_registered) { %>
+                  <span class="status-badge">Registered</span>
+                <% } else { %>
+                  <form
+                    action="/student/courses/<%= course.id %>/register"
+                    method="post"
+                  >
+                    <input
+                      type="hidden"
+                      name="_csrf"
+                      value="<%= csrfToken %>"
+                    >
+                    <button class="button button-primary button-small" type="submit">
+                      Register
+                    </button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } else { %>
+    <div class="empty-state">
+      <h2>No courses available</h2>
+      <p>There are currently no courses for your academic level.</p>
+    </div>
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>

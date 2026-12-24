@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<section class="page-heading">
+  <div><p class="eyebrow">YOUR SEMESTER</p><h1>Registered courses</h1><p>Review and remove courses from your current registration.</p></div>
+  <a class="button button-primary" href="/student/courses">Add more courses</a>
+</section>
+<section class="summary-strip">
+  <div><span>Courses selected</span><strong><%= summary.course_count %></strong></div>
+  <div><span>Total credit units</span><strong><%= summary.total_credits %></strong></div>
+</section>
+<section class="panel section-panel">
+  <% if (courses.length) { %>
+    <div class="table-wrap">
+      <table><thead><tr><th>Code</th><th>Course title</th><th>Department</th><th>Credits</th><th>Semester</th><th>Action</th></tr></thead>
+        <tbody><% courses.forEach((course) => { %>
+          <tr>
+            <td class="table-code"><%= course.course_code %></td><td><%= course.title %></td><td><%= course.department %></td><td><%= course.credit_units %></td><td><%= course.semester %></td>
+            <td><form action="/student/registrations/<%= course.id %>/remove" method="post" data-confirm="Remove <%= course.course_code %> from your registration?">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>"><button class="button button-danger button-small" type="submit">Remove</button>
+            </form></td>
+          </tr>
+        <% }) %></tbody>
+      </table>
+    </div>
+    <div class="section-actions"><a class="button button-secondary" href="/student/summary">View printable summary</a></div>
+  <% } else { %>
+    <div class="empty-state"><h2>No courses registered yet</h2><p>Choose courses from the available catalogue to begin your registration.</p><a class="button button-primary" href="/student/courses">Browse courses</a></div>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="University student course registration portal">
+  <title><%= pageTitle %> | University Portal</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/main.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="University portal home">
+      <span class="brand-mark" aria-hidden="true">U</span>
+      <span>University Portal</span>
+    </a>
+    <nav class="app-nav" aria-label="Main navigation">
+      <% if (currentUser && currentUser.role === 'student') { %>
+        <a href="/student/dashboard">Dashboard</a>
+        <a href="/student/courses">Available courses</a>
+        <a href="/student/registered-courses">My courses</a>
+        <a href="/student/summary">Summary</a>
+        <a href="/student/profile">Profile</a>
+      <% } else if (currentUser && currentUser.role === 'admin') { %>
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin/courses">Courses</a>
+        <a href="/admin/students">Students</a>
+        <a href="/admin/registrations">Registrations</a>
+      <% } else { %>
+        <a href="/student/login">Student login</a>
+        <a href="/student/register">Create account</a>
+        <a href="/admin/login">Admin login</a>
+      <% } %>
+    </nav>
+    <% if (currentUser) { %>
+      <div class="account-actions">
+        <span class="account-name"><%= currentUser.name %></span>
+        <form action="/logout" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="button button-quiet button-small" type="submit">Sign out</button>
+        </form>
+      </div>
+    <% } %>
+  </header>
+  <% if (flashMessage) { %>
+    <div class="flash flash-<%= flashMessage.type %>" role="status"><%= flashMessage.text %></div>
+  <% } %>
+  <main class="page-shell">

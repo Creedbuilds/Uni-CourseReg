@@ -1,0 +1,120 @@
+
+<%- include('../partials/header') %>
+
+<section class="auth-layout auth-layout-wide">
+  <div class="auth-aside">
+    <p class="eyebrow">GET STARTED</p>
+    <h1>Create your student account.</h1>
+    <p>Use your university details so your course catalogue and registration are linked to your academic level.</p>
+  </div>
+
+  <div class="panel auth-panel">
+    <p class="eyebrow">STUDENT DETAILS</p>
+    <h2>Account registration</h2>
+
+    <% if (error) { %>
+      <div class="notice notice-error" role="alert"><%= error %></div>
+    <% } %>
+
+    <form action="/student/register" method="post" class="form-stack">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div class="form-grid">
+        <label>First name
+          <input type="text" name="first_name" value="<%= values.firstName || '' %>" autocomplete="given-name" maxlength="60" required>
+        </label>
+
+        <label>Last name
+          <input type="text" name="last_name" value="<%= values.lastName || '' %>" autocomplete="family-name" maxlength="60" required>
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label>Email address
+          <input type="email" name="email" value="<%= values.email || '' %>" autocomplete="email" maxlength="120" required>
+        </label>
+
+        <label>Phone number
+          <input type="tel" name="phone" value="<%= values.phone || '' %>" autocomplete="tel" maxlength="20" required>
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label>Matriculation number
+          <input type="text" name="matric_number" value="<%= values.matricNumber || '' %>" maxlength="30" required>
+        </label>
+
+        <label>Gender
+          <select name="gender" required>
+            <option value="">Select gender</option>
+            <% ['Male', 'Female', 'Other'].forEach((gender) => { %>
+              <option value="<%= gender %>" <%= values.gender === gender ? 'selected' : '' %>>
+                <%= gender %>
+              </option>
+            <% }) %>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label>Department
+          <select name="department_id" required>
+            <option value="">Select department</option>
+            <% departments.forEach((department) => { %>
+              <option value="<%= department.department_id %>" <%= Number(values.departmentId) === department.department_id ? 'selected' : '' %>>
+                <%= department.department_name %>
+              </option>
+            <% }) %>
+          </select>
+        </label>
+
+        <label>Academic level
+          <select name="academic_level" required>
+            <option value="">Select your level</option>
+            <% [100, 200, 300, 400, 500, 600].forEach((level) => { %>
+              <option value="<%= level %>" <%= Number(values.academicLevel) === level ? 'selected' : '' %>>
+                <%= level %> level
+              </option>
+            <% }) %>
+          </select>
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label>Password <span class="label-hint">(8–72 characters)</span>
+          <div class="password-field">
+            <input type="password" name="password" autocomplete="new-password" minlength="8" maxlength="72" data-password-input required>
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </label>
+
+        <label>Confirm password
+          <div class="password-field">
+            <input type="password" name="confirm_password" autocomplete="new-password" minlength="8" maxlength="72" data-password-input required>
+            <button type="button" class="password-toggle" data-password-toggle aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </label>
+      </div>
+
+      <button class="button button-primary button-full" type="submit">
+        Create student account
+      </button>
+    </form>
+
+    <p class="form-footnote">
+      Already registered? <a href="/student/login">Sign in</a>
+    </p>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
