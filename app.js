@@ -17,16 +17,22 @@ const adminRoutes = require('./routes/admin');
 
 const app = express();
 
+// Trust Render's reverse proxy so secure session cookies work over HTTPS.
+app.set('trust proxy', 1);
+
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 
+// Parse form submissions
 app.use(express.urlencoded({
   extended: false,
   limit: '20kb'
 }));
 
+// Serve static files
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Session configuration
 app.use(session({
   name: 'connect.sid',
   secret: process.env.SESSION_SECRET,
@@ -41,6 +47,7 @@ app.use(session({
   }
 }));
 
+// Security and template middleware
 app.use(csrfProtection);
 app.use(attachViewLocals);
 
