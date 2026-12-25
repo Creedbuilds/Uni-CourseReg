@@ -3,6 +3,8 @@ require('dotenv').config();
 
 const mysql = require('mysql2/promise');
 const bcrypt = require('bcrypt');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
@@ -10,7 +12,13 @@ const pool = mysql.createPool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME || 'course_portal',
-  ssl: {},
+
+  ssl: {
+    ca: fs.readFileSync(
+      path.join(__dirname, '..', 'ca.pem'),
+      'utf8'
+    )
+  },
 
   waitForConnections: true,
   connectionLimit: 10,
