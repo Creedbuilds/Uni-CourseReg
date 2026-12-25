@@ -10,6 +10,8 @@ const pool = mysql.createPool({
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   database: process.env.DB_NAME || 'course_portal',
+  ssl: {},
+
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0
