@@ -108,12 +108,18 @@ router.post('/student/register', async (req, res, next) => {
       return;
     }
 
+    // Check for existing email or matriculation number
     const [duplicates] = await database.execute(
-      'SELECT student_id FROM students WHERE email = ? OR matric_number = ?',
+      `SELECT student_id, email, matric_number
+       FROM students
+       WHERE LOWER(TRIM(email)) = ?
+          OR UPPER(TRIM(matric_number)) = ?`,
       [values.email, values.matricNumber]
     );
 
     if (duplicates.length) {
+      console.log('Registration duplicate detected:', duplicates);
+
       await renderRegistration(
         res,
         values,
@@ -146,6 +152,11 @@ router.post('/student/register', async (req, res, next) => {
     res.redirect('/student/login?registered=1');
   } catch (error) {
     if (error.code === 'ER_DUP_ENTRY') {
+      console.log('Database duplicate entry error:', {
+        code: error.code,
+        message: error.message
+      });
+
       await renderRegistration(
         res,
         values,
