@@ -48,7 +48,6 @@ app.use(session({
 }));
 
 // Security and template middleware
-app.use(csrfProtection);
 app.use(attachViewLocals);
 
 // Homepage
